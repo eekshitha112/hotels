@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-medium text-text-primary;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-hover text-white font-medium px-4 py-2 rounded-airbnb transition-all duration-200 shadow-sm hover:shadow-md active:scale-95 flex items-center justify-center gap-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-white border border-border hover:bg-background-secondary text-text-primary font-medium px-4 py-2 rounded-airbnb transition-all duration-200 active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .card-airbnb {
+    @apply bg-white rounded-airbnb-lg border border-border overflow-hidden transition-all duration-300 hover:shadow-airbnb-hover;
+  }
+
+  .input-airbnb {
+    @apply w-full px-4 py-3 rounded-airbnb border border-border focus:border-text-primary focus:ring-1 focus:ring-text-primary outline-none transition-all duration-200 text-text-primary;
+  }
+}
+
+/* Custom scrollbar for premium look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background-secondary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full hover:bg-text-secondary;
+}
+/* Custom slow zoom for luxury slider */
+@keyframes slowZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+.animate-slow-zoom {
+  animation: slowZoom 6s ease-out forwards;
+}
